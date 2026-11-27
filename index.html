@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Universe ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap');
+
+*{box-sizing:border-box}
+html,body{
+ margin:0;width:100%;height:100%;overflow:hidden;
+ background:#020812;color:white;
+ font-family:'Cormorant Garamond',serif;
+ touch-action:none;
+}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.vignette{
+ position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse,transparent 35%,#02081266 100%);
+}
+.content{
+ position:fixed;inset:0;z-index:2;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ text-align:center;padding:20px;
+ pointer-events:none;
+}
+.eyebrow{
+ font:500 10px Montserrat,sans-serif;
+ letter-spacing:5px;text-transform:uppercase;
+ color:#ffb6df;text-shadow:0 0 14px #ff5ebc;
+}
+h1{
+ font-size:clamp(43px,9vw,83px);
+ font-weight:400;letter-spacing:2px;margin:15px 0 5px;
+ color:#ffb5df;
+ text-shadow:0 0 8px #ff83ca,0 0 25px #ff4eb5,0 0 55px #e52a9a;
+}
+.subtitle{
+ font-size:20px;font-style:italic;
+ color:#ffe0f2;text-shadow:0 0 14px #ff63bb;
+ margin:8px 0;
+}
+.date{
+ font:500 10px Montserrat,sans-serif;
+ letter-spacing:4px;color:#ffc3e5;
+ text-shadow:0 0 12px #ff52b3;margin-top:18px;
+}
+.actions{
+ display:flex;gap:12px;flex-wrap:wrap;
+ justify-content:center;margin-top:30px;
+ pointer-events:auto;
+}
+button{
+ color:#ffd7ed;background:#10212b99;
+ border:1px solid #ff9bd477;
+ padding:12px 20px;border-radius:30px;
+ font:10px Montserrat,sans-serif;letter-spacing:1px;
+ cursor:pointer;transition:.3s;
+}
+button:hover{
+ background:#ff72bd33;border-color:#ffc0e6;
+ box-shadow:0 0 22px #ff65b966;
+}
+.hint{
+ position:fixed;bottom:23px;left:0;right:0;z-index:3;
+ text-align:center;font:9px Montserrat,sans-serif;
+ letter-spacing:2px;color:#d4f7edcc;
+ pointer-events:none;
+}
+.modal{
+ display:none;position:fixed;inset:0;z-index:5;
+ background:#020812df;backdrop-filter:blur(12px);
+ justify-content:center;align-items:center;padding:22px;
+ touch-action:auto;
+}
+.modal.show{display:flex}
+.paper{
+ max-width:390px;width:100%;
+ border:1px solid #ff9bd477;
+ background:linear-gradient(145deg,#182a3c,#0b1526);
+ border-radius:18px;padding:35px 25px;
+ text-align:center;box-shadow:0 0 50px #ff5cb933;
+}
+.paper h2{font-weight:400;font-size:32px;color:#ffb6df}
+.paper p{font-size:19px;line-height:1.8;color:#fce8f3}
+.close{margin-top:15px}
+#toast{
+ position:fixed;z-index:4;top:20px;left:50%;
+ transform:translateX(-50%);
+ background:#102a32ee;border:1px solid #7ef5d477;
+ border-radius:30px;padding:10px 17px;
+ font:10px Montserrat,sans-serif;
+ opacity:0;transition:.3s;pointer-events:none;
+}
+#toast.show{opacity:1}
+@media(max-width:600px){
+ h1{font-size:45px}
+ .subtitle{font-size:16px}
+ .eyebrow{letter-spacing:3px}
+ .actions{gap:8px}
+ button{padding:11px 14px;font-size:9px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="space"></canvas>
+<div class="vignette"></div>
+<div id="toast">✦ Una estrella guarda un secreto</div>
+
+<main class="content">
+ <div class="eyebrow">Un universo</div>
+ <h1>Mi amor</h1>
+ <div class="subtitle">En las estrellas</div>
+ <div class="date">11 · 11</div>
+ <div class="actions">
+  <button onclick="openModal('letter')">Nuestra historia ♡</button>
+  <button onclick="openModal('stars')">Constelación ✦</button>
+ </div>
+</main>
+
+<div class="hint">ARRASTRÁ PARA GIRAR EL UNIVERSO · 360°</div>
+
+<div class="modal" id="letter" onclick="closeOutside(event)">
+ <div class="paper">
+  <div style="color:#ffb6df;font-size:23px">♡</div>
+  <h2>Mi bonita</h2>
+  <p>
+   De todos los lugares que existen,
+   de todos los caminos que pudimos tomar,
+   qué bonito fue coincidir.
+   <br><br>
+   No sé cuántas estrellas tiene el universo,
+   Pero sé que si alguna vez tuviera que encontrarte en alguna de ellas
+   Lo haría sin duda
+   Te reconocería entre miles de estrellas, solo con ver tus ojos.
+   <br><br>
+   Te amo mi amor.
+   <br><br>
+   Espero te guste,<br>Mi bonita.
+  </p>
+  <button class="close" onclick="closeModal()">Cerrar ♡</button>
+ </div>
+</div>
+
+<div class="modal" id="stars" onclick="closeOutside(event)">
+ <div class="paper">
+  <div style="font-size:26px;color:#ffb6df">✧</div>
+  <h2>Nuestra constelación</h2>
+  <p>
+   Dos estrellas que encontraron
+   su lugar en el mismo cielo.
+   <br><br>
+   Una te representa.<br>
+   Otra me representa a mí.
+   <br><br>
+   Y la fecha que une sus historias:
+   <br><span style="color:#ffb6df">11 · 11</span>
+   <br><br> Nuestro pequeño universo.
+  </p>
+  <button class="close" onclick="closeModal()">Cerrar ♡</button>
+ </div>
+</div>
+
+<script>
+const canvas=document.getElementById('space');
+const ctx=canvas.getContext('2d');
+
+let W,H,cx,cy,scale;
+let stars=[],dust=[],planets=[];
+let rotation=0,tilt=0;
+let dragging=false,lastX=0,lastY=0;
+let velocityX=0,velocityY=0;
+
+const palette=[
+ '#ffffff','#a5fff1','#6dffe0',
+ '#62caff','#a2ffb5','#b3eaff',
+ '#d0fff2','#82e7ff'
+];
+
+function random(min,max){
+ return Math.random()*(max-min)+min;
+}
+
+function resize(){
+ const d=Math.min(devicePixelRatio||1,2);
+ W=innerWidth;H=innerHeight;
+ canvas.width=W*d;canvas.height=H*d;
+ ctx.setTransform(d,0,0,d,0,0);
+ cx=W/2;cy=H/2;
+ scale=Math.min(W,H);
+ createStars();
+}
+
+function createStars(){
+ stars=[];dust=[];planets=[];
+ const count=Math.min(5000,Math.max(2200,Math.floor(W*H/120)));
+
+ for(let i=0;i<count;i++){
+  const arm=Math.floor(Math.random()*5);
+  const r=Math.pow(Math.random(),.65)*scale*.47;
+  const a=arm*Math.PI*2/5+r*.025+random(-.19,.19);
+  stars.push({
+   r,a,z:random(.65,1.35),
+   size:random(.35,1.65),
+   color:palette[Math.floor(Math.random()*palette.length)],
+   phase:random(0,Math.PI*2)
+  });
+ }
+
+ for(let i=0;i<800;i++){
+  dust.push({
+   r:random(15,scale*.44),
+   a:random(0,Math.PI*2),
+   size:random(.5,2.5),
+   opacity:random(.05,.34),
+   color:palette[Math.floor(Math.random()*palette.length)]
+  });
+ }
+
+ for(let i=0;i<3;i++){
+  planets.push({
+   orbit:scale*(.23+i*.075),
+   angle:i*2.1,
+   speed:random(.0008,.0015),
+   size:random(5,9),
+   color:palette[i+1]
+  });
+ }
+}
+
+function background(){
+ const g=ctx.createRadialGradient(cx,cy,0,cx,cy,scale*.7);
+ g.addColorStop(0,'#102c3b');
+ g.addColorStop(.28,'#0a2434');
+ g.addColorStop(.65,'#061525');
+ g.addColorStop(1,'#020812');
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,W,H);
+
+ const nebulae=[
+  [cx-scale*.2,cy-scale*.15,scale*.43,'#00e5c0'],
+  [cx+scale*.25,cy+scale*.13,scale*.38,'#147dd4'],
+  [cx+scale*.05,cy-scale*.28,scale*.32,'#5affb0'],
+  [cx-scale*.3,cy+scale*.2,scale*.28,'#00aebd']
+ ];
+
+ nebulae.forEach(n=>{
+  const g=ctx.createRadialGradient(n[0],n[1],0,n[0],n[1],n[2]);
+  g.addColorStop(0,n[3]+'50');
+  g.addColorStop(.4,n[3]+'25');
+  g.addColorStop(1,'transparent');
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,W,H);
+ });
+
+ // Ondas de luz inspiradas en una aurora boreal
+ for(let i=0;i<5;i++){
+  const phase=Date.now()*.00025+i*1.3;
+  ctx.beginPath();
+  ctx.moveTo(0,cy+Math.sin(phase)*scale*.08);
+  for(let x=0;x<=W;x+=12){
+   const y=cy-scale*.25+i*scale*.09+
+    Math.sin(x*.008+phase)*scale*.055+
+    Math.sin(x*.003-phase)*scale*.035;
+   ctx.lineTo(x,y);
+  }
+  ctx.lineTo(W,cy+scale*.3);
+  ctx.lineTo(0,cy+scale*.3);
+  ctx.closePath();
+  const colors=['#00ffcc','#3ccfff','#7affb0','#00c7dc','#a0ffe2'];
+  const grad=ctx.createLinearGradient(0,cy-scale*.3,0,cy+scale*.3);
+  grad.addColorStop(0,'transparent');
+  grad.addColorStop(.4,colors[i]+'15');
+  grad.addColorStop(.7,colors[i]+'08');
+  grad.addColorStop(1,'transparent');
+  ctx.fillStyle=grad;
+  ctx.fill();
+ }
+}
+
+function project(x,y){
+ const angle=rotation;
+ const X=x*Math.cos(angle)-y*Math.sin(angle);
+ const Y=x*Math.sin(angle)+y*Math.cos(angle);
+ const depth=Y*Math.sin(tilt);
+ return {
+  x:cx+X,
+  y:cy+Y*Math.cos(tilt)+depth*.12
+ };
+}
+
+function drawGalaxy(){
+ const max=scale*.47;
+
+ stars.forEach(s=>{
+  const a=s.a+rotation*(1-s.r/max);
+  const px=Math.cos(a)*s.r;
+  const py=Math.sin(a)*s.r*.56;
+  const p=project(px,py);
+  const twinkle=.45+.55*Math.sin(Date.now()*.0015+s.phase);
+
+  ctx.globalAlpha=twinkle;
+  ctx.fillStyle=s.color;
+  ctx.shadowBlur=s.size*7;
+  ctx.shadowColor=s.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,s.size*s.z,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ ctx.shadowBlur=0;
+
+ dust.forEach(d=>{
+  const a=d.a+rotation*.7;
+  const p=project(Math.cos(a)*d.r,Math.sin(a)*d.r*.56);
+  ctx.fillStyle=d.color;
+  ctx.globalAlpha=d.opacity;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,d.size,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.globalAlpha=1;
+}
+
+function drawCore(){
+ const p=project(0,0);
+ const glow=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,scale*.14);
+ glow.addColorStop(0,'#ffffff');
+ glow.addColorStop(.08,'#cffff7');
+ glow.addColorStop(.2,'#64ffe0bb');
+ glow.addColorStop(.45,'#00c9e544');
+ glow.addColorStop(1,'transparent');
+ ctx.fillStyle=glow;
+ ctx.beginPath();
+ ctx.arc(p.x,p.y,scale*.14,0,Math.PI*2);
+ ctx.fill();
+}
+
+function drawPlanets(){
+ planets.forEach((p,i)=>{
+  p.angle+=p.speed;
+  const ox=Math.cos(p.angle)*p.orbit;
+  const oy=Math.sin(p.angle)*p.orbit*.56;
+  const center=project(0,0);
+  const pos=project(ox,oy);
+
+  ctx.strokeStyle='#9affee35';
+  ctx.lineWidth=.8;
+  ctx.beginPath();
+  ctx.ellipse(center.x,center.y,p.orbit,p.orbit*.56,rotation,0,Math.PI*2);
+  ctx.stroke();
+
+  const g=ctx.createRadialGradient(
+   pos.x-p.size*.35,pos.y-p.size*.35,1,
+   pos.x,pos.y,p.size*2
+  );
+  g.addColorStop(0,'#ffffff');
+  g.addColorStop(.3,p.color);
+  g.addColorStop(1,'#12455b');
+
+  ctx.shadowBlur=18;
+  ctx.shadowColor=p.color;
+  ctx.fillStyle=g;
+  ctx.beginPath();
+  ctx.arc(pos.x,pos.y,p.size,0,Math.PI*2);
+  ctx.fill();
+  ctx.shadowBlur=0;
+
+  if(i===0){
+   ctx.strokeStyle='#baffef99';
+   ctx.beginPath();
+   ctx.ellipse(pos.x,pos.y,p.size*1.8,p.size*.65,-.3+rotation,0,Math.PI*2);
+   ctx.stroke();
+  }
+ });
+}
+
+function drawConstellation(){
+ const points=[
+  [-.29,-.09],[-.23,-.17],[-.14,-.13],
+  [-.08,-.22],[.01,-.18],[.09,-.10],
+  [.16,-.17],[.23,-.08],[.29,-.13]
+ ];
+ ctx.save();
+ const c=project(0,0);
+ ctx.translate(c.x,c.y);
+ ctx.rotate(rotation*.25);
+ ctx.strokeStyle='#b7fff099';
+ ctx.lineWidth=1;
+ ctx.setLineDash([3,7]);
+ ctx.beginPath();
+ points.forEach((p,i)=>{
+  const x=p[0]*scale,y=p[1]*scale;
+  if(i===0)ctx.moveTo(x,y);
+  else ctx.lineTo(x,y);
+ });
+ ctx.stroke();
+ ctx.setLineDash([]);
+ points.forEach((p,i)=>{
+  const x=p[0]*scale,y=p[1]*scale;
+  ctx.fillStyle=i===0||i===8?'#ffb6df':'#b8fff0';
+  ctx.shadowBlur=15;
+  ctx.shadowColor=ctx.fillStyle;
+  ctx.beginPath();
+  ctx.arc(x,y,i===0||i===8?3.2:1.8,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.restore();
+}
+
+function animate(){
+ background();
+ drawGalaxy();
+ drawPlanets();
+ drawConstellation();
+ drawCore();
+
+ if(!dragging){
+  rotation+=velocityX*.002+.0004;
+  tilt=Math.max(-1.2,Math.min(1.2,tilt+velocityY*.001));
+  velocityX*=.96;
+  velocityY*=.96;
+ }
+ requestAnimationFrame(animate);
+}
+
+// Control táctil y mouse: arrastrar para girar
+canvas.addEventListener('pointerdown',e=>{
+ dragging=true;
+ lastX=e.clientX;
+ lastY=e.clientY;
+ canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+ const dx=e.clientX-lastX;
+ const dy=e.clientY-lastY;
+ rotation+=dx*.008;
+ tilt+=dy*.006;
+ tilt=Math.max(-1.2,Math.min(1.2,tilt));
+ velocityX=dx;
+ velocityY=dy;
+ lastX=e.clientX;
+ lastY=e.clientY;
+});
+
+function stopDrag(){dragging=false}
+canvas.addEventListener('pointerup',stopDrag);
+canvas.addEventListener('pointercancel',stopDrag);
+
+canvas.addEventListener('click',()=>{
+ const toast=document.getElementById('toast');
+ toast.classList.add('show');
+ setTimeout(()=>toast.classList.remove('show'),1800);
+});
+
+function openModal(id){
+ document.getElementById(id).classList.add('show');
+}
+function closeModal(){
+ document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'));
+}
+function closeOutside(e){
+ if(e.target.classList.contains('modal'))closeModal();
+}
+
+addEventListener('resize',resize);
+resize();
+animate();
+</script>
+</body>
+</html>
